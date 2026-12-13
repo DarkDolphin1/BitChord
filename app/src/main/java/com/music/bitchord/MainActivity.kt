@@ -290,6 +290,8 @@ import com.music.bitchord.data.sources.SourceConfig
 import com.music.bitchord.data.sources.SourceKind
 import com.music.bitchord.data.sources.SourceRegistry
 import com.music.bitchord.ui.components.ChoiceAlert
+import com.music.bitchord.data.listenbrainz.ListenBrainzRecommendations
+import com.music.bitchord.data.model.RecommendationProvider
 import com.music.bitchord.ui.components.ListenBrainzTokenAlert
 import com.music.bitchord.ui.components.MiniPlayer
 import com.music.bitchord.ui.components.QueueActionNotice
@@ -879,6 +881,9 @@ private fun BitChordApp(
     )
 
     val homeState by viewModel.home.collectAsStateWithLifecycle()
+    val recommendationProvider by viewModel.recommendationProvider.collectAsStateWithLifecycle()
+    val listenBrainzFeedStatus by viewModel.listenBrainzFeedStatus.collectAsStateWithLifecycle()
+    val listenBrainzUsername by AppSettings.listenBrainzUsername.collectAsStateWithLifecycle()
     val hideRecents by AppSettings.hideRecents.collectAsStateWithLifecycle()
     val hideHomeVideos by AppSettings.hideHomeVideos.collectAsStateWithLifecycle()
     val hideTopPicks by AppSettings.hideTopPicks.collectAsStateWithLifecycle()
@@ -3582,6 +3587,17 @@ private fun BitChordApp(
                                             subtitle = item.subtitle,
                                             thumbnailUrl = item.thumbnailUrl,
                                         )
+                                        else -> scope.launch {
+                                            val resolved = viewModel.resolveListenBrainzTrack(item)
+                                            if (resolved != null) {
+                                                playRadio(
+                                                    resolved,
+                                                    QueueSource(shelfTitle, PlaybackSourceType.HOME),
+                                                )
+                                            } else {
+                                                showQueueNotice(context.getString(R.string.listenbrainz_match_failed))
+                                            }
+                                        }
                                     }
                                 },
                                 onItemLongPress = onShelfLongPress,
@@ -3590,7 +3606,7 @@ private fun BitChordApp(
                                 onRefresh = { viewModel.refresh(MainViewModel.Feed.HOME) },
                                 pullState = homePull,
                                 contentPadding = listPadding,
-                                onLoadMore = viewModel::loadMoreHome,
+                                onLoadMore = viewModel::loadMoreHome.takeIf { recommendationProvider == RecommendationProvider.YOUTUBE },
                                 loadingMore = homeLoadingMore,
                                 recentlyPlayedLoading = homeRecentlyPlayedLoading && !hideRecents,
                                 topPicks = topPicks,
@@ -3603,6 +3619,33 @@ private fun BitChordApp(
                                 // Nothing on Home is seen while the greeting covers it.
                                 artworkMotion = artworkMotion,
                                 replayYear = replayYearBadge,
+                                recommendationProvider = recommendationProvider,
+                                onRecommendationProviderChange = viewModel::setRecommendationProvider,
+                                emptyStateMessage = when (listenBrainzFeedStatus) {
+                                    MainViewModel.ListenBrainzFeedStatus.NEEDS_SETUP ->
+                                        stringResource(R.string.listenbrainz_recs_setup_body)
+                                    MainViewModel.ListenBrainzFeedStatus.INSUFFICIENT_HISTORY ->
+                                        stringResource(R.string.listenbrainz_recs_empty_history)
+                                    MainViewModel.ListenBrainzFeedStatus.EMPTY ->
+                                        stringResource(R.string.listenbrainz_recs_empty)
+                                    else -> null
+                                },
+                                emptyStateActionLabel = when (listenBrainzFeedStatus) {
+                                    MainViewModel.ListenBrainzFeedStatus.NEEDS_SETUP ->
+                                        stringResource(R.string.listenbrainz_recs_setup_title)
+                                    MainViewModel.ListenBrainzFeedStatus.INSUFFICIENT_HISTORY,
+                                    MainViewModel.ListenBrainzFeedStatus.EMPTY ->
+                                        stringResource(R.string.retry)
+                                    else -> null
+                                },
+                                onEmptyStateAction = when (listenBrainzFeedStatus) {
+                                    MainViewModel.ListenBrainzFeedStatus.NEEDS_SETUP -> {
+                                        { showListenBrainzLogin = true }
+                                    }
+                                    MainViewModel.ListenBrainzFeedStatus.INSUFFICIENT_HISTORY,
+                                    MainViewModel.ListenBrainzFeedStatus.EMPTY -> viewModel::loadHome
+                                    else -> null
+                                },
                                 onTopPickLongPress = { pick ->
                                     pick.browseId?.let { browseId ->
                                         onShelfLongPress(
@@ -5903,16 +5946,50 @@ private fun BitChordApp(
         }
 
         if (showListenBrainzLogin) {
+            var usernameInput by remember { mutableStateOf(listenBrainzUsername) }
             var tokenInput by remember { mutableStateOf(listenBrainzToken) }
+            var lbError by remember { mutableStateOf<String?>(null) }
+            var lbLoading by remember { mutableStateOf(false) }
             ListenBrainzTokenAlert(
                 hazeState = hazeState,
                 tokenInput = tokenInput,
-                onTokenInputChange = { tokenInput = it },
+                onTokenInputChange = { tokenInput = it; lbError = null },
+                usernameInput = usernameInput,
+                onUsernameInputChange = { usernameInput = it; lbError = null },
+                error = lbError,
+                loading = lbLoading,
                 onSave = {
-                    AppSettings.setListenBrainzToken(tokenInput.trim())
-                    showListenBrainzLogin = false
+                    val trimmedToken = tokenInput.trim()
+                    val trimmedUsername = usernameInput.trim()
+                    if (trimmedToken.isNotEmpty() && trimmedUsername.isEmpty()) {
+                        lbLoading = true
+                        lbError = null
+                        scope.launch {
+                            ListenBrainzRecommendations.validateToken(trimmedToken)
+                                .onSuccess { resolved ->
+                                    AppSettings.setListenBrainzToken(trimmedToken)
+                                    AppSettings.setListenBrainzUsername(resolved)
+                                    AppSettings.setListenBrainzEnabled(true)
+                                    viewModel.onListenBrainzAccountUpdated()
+                                    lbLoading = false
+                                    showListenBrainzLogin = false
+                                }
+                                .onFailure { err ->
+                                    lbLoading = false
+                                    lbError = err.message ?: "Invalid ListenBrainz token."
+                                }
+                        }
+                    } else {
+                        AppSettings.setListenBrainzToken(trimmedToken)
+                        AppSettings.setListenBrainzUsername(trimmedUsername)
+                        if (trimmedToken.isEmpty()) {
+                            AppSettings.setListenBrainzEnabled(false)
+                        }
+                        viewModel.onListenBrainzAccountUpdated()
+                        showListenBrainzLogin = false
+                    }
                 },
-                onDismiss = { showListenBrainzLogin = false },
+                onDismiss = { if (!lbLoading) showListenBrainzLogin = false },
             )
         }
 

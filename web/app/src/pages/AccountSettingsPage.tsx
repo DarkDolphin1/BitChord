@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { SiDiscord, SiSpotify, SiYoutubemusic } from 'react-icons/si';
 import { MdOutlineExtension } from 'react-icons/md';
-import { History, Sparkles } from 'lucide-react';
+import { Disc3, History, Sparkles } from 'lucide-react';
+import { validateListenBrainzToken } from '@/data/listenbrainz/api';
+import { useRecommendations } from '@/state/recommendations';
 import { config } from '@/config';
 import { PageHeader } from '@/components/PageHeader';
 import { PrefetchLink } from '@/components/PrefetchLink';
@@ -34,6 +37,39 @@ export default function AccountSettingsPage() {
   const signedIn = useSignedIn();
   const premiumAudio = useYoutubePremium((s) => s.enabled);
   const setPremiumAudio = useYoutubePremium((s) => s.setEnabled);
+  const lbUsername = useRecommendations((s) => s.listenBrainzUsername);
+  const lbToken = useRecommendations((s) => s.listenBrainzToken);
+  const setLbUsername = useRecommendations((s) => s.setListenBrainzUsername);
+  const setLbToken = useRecommendations((s) => s.setListenBrainzToken);
+  const [lbOpen, setLbOpen] = useState(false);
+  const [lbUserInput, setLbUserInput] = useState(lbUsername);
+  const [lbTokenInput, setLbTokenInput] = useState(lbToken);
+  const [lbSaving, setLbSaving] = useState(false);
+  const [lbError, setLbError] = useState<string | null>(null);
+
+  const saveListenBrainz = async () => {
+    const trimmedUser = lbUserInput.trim();
+    const trimmedToken = lbTokenInput.trim();
+    setLbError(null);
+    if (trimmedToken && !trimmedUser) {
+      setLbSaving(true);
+      try {
+        const resolved = await validateListenBrainzToken(trimmedToken);
+        setLbToken(trimmedToken);
+        setLbUsername(resolved);
+        setLbUserInput(resolved);
+        setLbOpen(false);
+      } catch (err) {
+        setLbError(err instanceof Error ? err.message : 'Invalid ListenBrainz token.');
+      } finally {
+        setLbSaving(false);
+      }
+      return;
+    }
+    setLbToken(trimmedToken);
+    setLbUsername(trimmedUser);
+    setLbOpen(false);
+  };
   const discordText =
     discord.state === 'ready' && discord.discord.connected
       ? discord.discord.enabled
@@ -57,6 +93,67 @@ export default function AccountSettingsPage() {
             <Glyph Icon={SiSpotify} color="#1ed760" />
             <span className={settingsUi.integrationName}>Spotify</span>
             {present ? <SpotifyIntegration /> : <span className={settingsUi.value}>Needs the extension</span>}
+          </div>
+          <div className="border-b border-separator-subtle last:border-b-0">
+            <button
+              type="button"
+              onClick={() => {
+                setLbUserInput(lbUsername);
+                setLbTokenInput(lbToken);
+                setLbError(null);
+                setLbOpen((v) => !v);
+              }}
+              className="flex w-full items-center gap-3.5 px-4 py-3 text-left transition-colors hover:bg-fill-quaternary"
+            >
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-[#353070] text-[#eb743b]">
+                <Disc3 size={18} />
+              </span>
+              <span className={settingsUi.integrationName}>ListenBrainz</span>
+              <span className={settingsUi.value}>{lbUsername ? lbUsername : 'Not configured'}</span>
+            </button>
+            {lbOpen && (
+              <div className="flex flex-col gap-2.5 border-t border-separator-subtle bg-fill-quaternary/50 px-4 py-3">
+                <p className="type-caption-1 text-secondary">
+                  Enter your ListenBrainz username for personalized recommendations. Optionally add a user token to
+                  auto-resolve your username.
+                </p>
+                <input
+                  type="text"
+                  value={lbUserInput}
+                  onChange={(e) => setLbUserInput(e.target.value)}
+                  placeholder="ListenBrainz username"
+                  aria-label="ListenBrainz username"
+                  className="rounded-lg bg-fill-tertiary px-3 py-2 type-subhead text-primary outline-none placeholder:text-tertiary focus:ring-1 focus:ring-accent"
+                />
+                <input
+                  type="password"
+                  value={lbTokenInput}
+                  onChange={(e) => setLbTokenInput(e.target.value)}
+                  placeholder="User token (optional)"
+                  aria-label="ListenBrainz user token"
+                  className="rounded-lg bg-fill-tertiary px-3 py-2 type-subhead text-primary outline-none placeholder:text-tertiary focus:ring-1 focus:ring-accent"
+                />
+                {lbError && <p className="type-caption-1 text-red-400">{lbError}</p>}
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    disabled={lbSaving}
+                    onClick={() => setLbOpen(false)}
+                    className="rounded-pill px-3 py-1.5 type-subhead text-secondary hover:text-primary"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={lbSaving}
+                    onClick={() => void saveListenBrainz()}
+                    className="rounded-pill bg-accent px-3.5 py-1.5 type-subhead-emphasized text-white disabled:opacity-60"
+                  >
+                    {lbSaving ? 'Validating…' : 'Save'}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
           {present && discord.state === 'ready' && discord.discord.available && (
             <LinkRow to="/settings/discord" icon={<Glyph Icon={SiDiscord} color="#5865f2" />} title="Discord" value={discordText} />

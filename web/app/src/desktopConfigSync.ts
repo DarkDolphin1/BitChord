@@ -4,6 +4,7 @@ import { useHistorySettings } from './playback/historyReporting';
 import { useSpotifySettings } from './data/spotify/canvas';
 import { isMotionQuality, useAppleSettings } from './data/apple/motionArt';
 import { useArtistSignatureSettings } from './data/artistSignature';
+import { isRecommendationProvider, useRecommendations } from './state/recommendations';
 
 /**
  * Mirrors the web app's settings into the desktop app's config/settings.json
@@ -52,6 +53,15 @@ export function startConfigSync(): (() => void) | undefined {
     const s = useArtistSignatureSettings.getState();
     void cfg.set({ signature: { enabled: s.enabled, apiUrl: s.apiUrl } });
   };
+  const pushRecommendations = () => {
+    const s = useRecommendations.getState();
+    void cfg.set({
+      recommendations: {
+        provider: s.provider,
+        listenBrainzUsername: s.listenBrainzUsername,
+      },
+    });
+  };
   let cancelled = false;
   void cfg
     .get()
@@ -78,12 +88,26 @@ export function startConfigSync(): (() => void) | undefined {
       } else {
         pushSignature();
       }
+      const recs = saved?.recommendations;
+      if (recs && typeof recs === 'object') {
+        const entry = recs as { provider?: unknown; listenBrainzUsername?: unknown };
+        useRecommendations.getState().hydrate({
+          ...(isRecommendationProvider(entry.provider) && { provider: entry.provider }),
+          ...(typeof entry.listenBrainzUsername === 'string' && {
+            listenBrainzUsername: entry.listenBrainzUsername,
+          }),
+        });
+      } else {
+        pushRecommendations();
+      }
     })
     .catch(() => {
       pushApple();
       pushSignature();
+      pushRecommendations();
     });
   const unsubSignature = useArtistSignatureSettings.subscribe(pushSignature);
+  const unsubRecommendations = useRecommendations.subscribe(pushRecommendations);
 
   return () => {
     cancelled = true;
@@ -92,5 +116,6 @@ export function startConfigSync(): (() => void) | undefined {
     unsubSpotify();
     unsubApple();
     unsubSignature();
+    unsubRecommendations();
   };
 }

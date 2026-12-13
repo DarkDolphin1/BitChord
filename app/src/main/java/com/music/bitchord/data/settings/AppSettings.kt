@@ -14,6 +14,7 @@ import com.music.bitchord.data.scrobbling.ScrobbleRetry
 import com.music.bitchord.data.canvas.SpotifyToken
 import com.music.bitchord.data.innertube.StreamResolver
 import com.music.bitchord.data.lyrics.LyricsSource
+import com.music.bitchord.data.model.RecommendationProvider
 import com.music.bitchord.data.sources.SourceKind
 import com.music.bitchord.playback.AutoMixVisualFeed
 import com.music.bitchord.playback.EqLayout
@@ -811,7 +812,9 @@ object AppSettings {
     val scrobbleDelaySeconds = MutableStateFlow(180)
     val listenBrainzEnabled = MutableStateFlow(false)
     val listenBrainzToken = MutableStateFlow("")
+    val listenBrainzUsername = MutableStateFlow("")
     val listenBrainzPrimaryArtistOnly = MutableStateFlow(false)
+    val recommendationProvider = MutableStateFlow(RecommendationProvider.YOUTUBE)
     val spotifySpdcToken = MutableStateFlow("")
 
     // ── Discord Rich Presence ───────────────────────────────────────────
@@ -1186,7 +1189,11 @@ object AppSettings {
         scrobbleDelaySeconds.value = prefs.getInt(KEY_SCROBBLE_DELAY_SECONDS, 180)
         listenBrainzEnabled.value = prefs.getBoolean(KEY_LISTENBRAINZ_ENABLED, false)
         listenBrainzToken.value = secret(KEY_LISTENBRAINZ_TOKEN)
+        listenBrainzUsername.value = prefs.getString(KEY_LISTENBRAINZ_USERNAME, "") ?: ""
         listenBrainzPrimaryArtistOnly.value = prefs.getBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, false)
+        recommendationProvider.value = RecommendationProvider.fromId(
+            prefs.getString(KEY_RECOMMENDATION_PROVIDER, RecommendationProvider.YOUTUBE.id),
+        )
         spotifySpdcToken.value = secret(KEY_SPOTIFY_SPDC_TOKEN)
         replayGenres.value = prefs.getBoolean(KEY_REPLAY_GENRES, true)
         filterNonMusicAudio.value = prefs.getBoolean(KEY_FILTER_NON_MUSIC_AUDIO, true)
@@ -2026,9 +2033,21 @@ object AppSettings {
         if (value.isBlank()) ScrobbleRetry.clearListenBrainz()
     }
 
+    fun setListenBrainzUsername(value: String) {
+        val trimmed = value.trim()
+        listenBrainzUsername.value = trimmed
+        prefs.edit().putString(KEY_LISTENBRAINZ_USERNAME, trimmed).apply()
+    }
+
     fun setListenBrainzPrimaryArtistOnly(value: Boolean) {
         listenBrainzPrimaryArtistOnly.value = value
         prefs.edit().putBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, value).apply()
+    }
+
+    fun setRecommendationProvider(value: RecommendationProvider) {
+        if (recommendationProvider.value == value) return
+        recommendationProvider.value = value
+        prefs.edit().putString(KEY_RECOMMENDATION_PROVIDER, value.id).apply()
     }
 
     /** Writes through to the encrypted store; pass "" to disconnect. */
@@ -2527,7 +2546,9 @@ object AppSettings {
     private const val KEY_SCROBBLE_DELAY_SECONDS = "scrobble_delay_seconds"
     private const val KEY_LISTENBRAINZ_ENABLED = "listenbrainz_enabled"
     private const val KEY_LISTENBRAINZ_TOKEN = "listenbrainz_token"
+    private const val KEY_LISTENBRAINZ_USERNAME = "listenbrainz_username"
     private const val KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY = "listenbrainz_primary_artist_only"
+    private const val KEY_RECOMMENDATION_PROVIDER = "recommendation_provider"
     private const val KEY_SPOTIFY_SPDC_TOKEN = "spotify_spdc_token"
 
     private const val KEY_DISCORD_USERNAME = "discord_username"

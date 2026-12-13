@@ -25,6 +25,13 @@ import android.util.Log
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
+import com.music.bitchord.data.listenbrainz.ListenBrainzRecommendations
+import com.music.bitchord.data.model.RecommendationProvider
+import com.music.bitchord.data.model.SearchResult
+import com.music.bitchord.data.model.ShelfItem
+import com.music.bitchord.data.sources.TrackMatcher
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first
 import kotlin.coroutines.cancellation.CancellationException
@@ -130,6 +137,22 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _home = MutableStateFlow<UiState<List<HomeShelf>>>(UiState.Loading)
     val home: StateFlow<UiState<List<HomeShelf>>> = _home.asStateFlow()
+
+    val recommendationProvider: StateFlow<RecommendationProvider> = AppSettings.recommendationProvider
+
+    enum class ListenBrainzFeedStatus {
+        IDLE,
+        NEEDS_SETUP,
+        INSUFFICIENT_HISTORY,
+        EMPTY,
+        READY,
+    }
+
+    private val _listenBrainzFeedStatus = MutableStateFlow(ListenBrainzFeedStatus.IDLE)
+    val listenBrainzFeedStatus: StateFlow<ListenBrainzFeedStatus> = _listenBrainzFeedStatus.asStateFlow()
+
+    private var homeLoadJob: Job? = null
+    private val lbTrackMatchCache = ConcurrentHashMap<String, Song>()
 
     /**
      * Token for the next page of Home shelves; null once there's nothing
@@ -1859,20 +1882,91 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         navigator.onDetailStackShrunk(0)
     }
 
+    fun setRecommendationProvider(provider: RecommendationProvider) {
+        if (AppSettings.recommendationProvider.value == provider) return
+        AppSettings.setRecommendationProvider(provider)
+        loadHome()
+    }
+
+    fun onListenBrainzAccountUpdated() {
+        ListenBrainzRecommendations.clearCache()
+        if (AppSettings.recommendationProvider.value == RecommendationProvider.LISTENBRAINZ) {
+            loadHome()
+        }
+    }
+
+    /**
+     * Resolves a ListenBrainz-recommended [ShelfItem] to a playable YouTube [Song]
+     * using [TrackMatcher] and an in-memory cache to avoid duplicate searches.
+     */
+    suspend fun resolveListenBrainzTrack(item: ShelfItem): Song? {
+        item.videoId?.let { vid ->
+            return Song(
+                videoId = vid,
+                title = item.title,
+                artist = item.subtitle,
+                thumbnailUrl = item.thumbnailUrl,
+                isVideo = item.isVideo,
+            )
+        }
+        val cacheKey = item.recordingMbid ?: "${item.title.lowercase(Locale.ROOT)}|${item.subtitle.lowercase(Locale.ROOT)}"
+        lbTrackMatchCache[cacheKey]?.let { return it }
+
+        val target = TrackMatcher.Target(
+            title = item.title,
+            artist = item.subtitle,
+            durationSec = item.durationSec,
+            album = item.albumName,
+        )
+        for (query in TrackMatcher.queries(target)) {
+            val candidates = YtMusicRepository.search(query, YtMusicRepository.SearchFilter.SONGS)
+                .getOrNull()
+                ?.filterIsInstance<SearchResult.Track>()
+                ?.map { it.song }
+                .orEmpty()
+            val match = TrackMatcher.best(candidates, target)
+            if (match != null) {
+                val resolved = if (match.thumbnailUrl.isNullOrBlank() && !item.thumbnailUrl.isNullOrBlank()) {
+                    match.copy(thumbnailUrl = item.thumbnailUrl)
+                } else {
+                    match
+                }
+                lbTrackMatchCache[cacheKey] = resolved
+                return resolved
+            }
+        }
+        return null
+    }
+
     fun loadHome() {
         val identity = listenerKey()
         val generation = homeLoadGeneration.incrementAndGet()
+        homeLoadJob?.cancel()
         _home.value = UiState.Loading
         homeContinuation = null
         homeSeenTitles.clear()
         _homeLoadingMore.value = false
+
+        if (AppSettings.recommendationProvider.value == RecommendationProvider.LISTENBRAINZ) {
+            _homeRecentlyPlayedLoading.value = false
+            _homePendingShelves.value = 0
+            _topPicksLoading.value = false
+            _topPicks.value = emptyList()
+            _listenBrainzFeedStatus.value = ListenBrainzFeedStatus.IDLE
+            homeLoadJob = viewModelScope.launch {
+                loadListenBrainzHome(identity, generation, forceRefresh = false)
+            }
+            return
+        }
+
+        _listenBrainzFeedStatus.value = ListenBrainzFeedStatus.IDLE
         _homeRecentlyPlayedLoading.value = _signedIn.value
         // The core feed plus one browse per supplement. Recently played is left
         // out: it has its own skeleton at the head of the page rather than the
         // one at the tail.
         _homePendingShelves.value = 1 + YtMusicRepository.HOME_SUPPLEMENT_BROWSE_IDS.size
         loadTopPicks(identity, rebuild = false)
-        viewModelScope.launch {
+        homeLoadJob = viewModelScope.launch {
             launch {
                 try {
                     YtMusicRepository.home()
@@ -2035,8 +2129,51 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (added.isNotEmpty()) _home.value = UiState.Success(existing + added)
     }
 
+    private suspend fun loadListenBrainzHome(
+        identity: String?,
+        generation: Long,
+        forceRefresh: Boolean,
+    ) {
+        var username = AppSettings.listenBrainzUsername.value.trim()
+        val token = AppSettings.listenBrainzToken.value.trim()
+        if (username.isEmpty() && token.isNotEmpty()) {
+            ListenBrainzRecommendations.validateToken(token).onSuccess { resolved ->
+                username = resolved
+                AppSettings.setListenBrainzUsername(resolved)
+            }
+        }
+        if (!isCurrentHomeLoad(identity, generation)) return
+        if (username.isEmpty()) {
+            _listenBrainzFeedStatus.value = ListenBrainzFeedStatus.NEEDS_SETUP
+            _home.value = UiState.Success(emptyList())
+            return
+        }
+
+        ListenBrainzRecommendations.fetchRecommendations(
+            username = username,
+            token = token.ifEmpty { null },
+            forceRefresh = forceRefresh,
+        ).onSuccess { feed ->
+            if (!isCurrentHomeLoad(identity, generation)) return@onSuccess
+            _listenBrainzFeedStatus.value = when {
+                feed.shelves.isNotEmpty() -> ListenBrainzFeedStatus.READY
+                feed.hasInsufficientHistory -> ListenBrainzFeedStatus.INSUFFICIENT_HISTORY
+                else -> ListenBrainzFeedStatus.EMPTY
+            }
+            _home.value = UiState.Success(feed.shelves)
+        }.onFailure { err ->
+            if (!isCurrentHomeLoad(identity, generation)) return@onFailure
+            _listenBrainzFeedStatus.value = ListenBrainzFeedStatus.IDLE
+            _home.value = UiState.Error(err.message ?: "Could not load ListenBrainz recommendations.")
+        }
+    }
+
     /** Refreshes the core feed without blanking the current Play page first. */
     private suspend fun refreshHome(identity: String?) = coroutineScope {
+        if (AppSettings.recommendationProvider.value == RecommendationProvider.LISTENBRAINZ) {
+            loadListenBrainzHome(identity, homeLoadGeneration.incrementAndGet(), forceRefresh = true)
+            return@coroutineScope
+        }
         val recent = if (_signedIn.value) async { YtMusicRepository.homeRecentlyPlayed() } else null
         // Top Picks keeps to its hour; a pull refreshes the feed, not the
         // picks, unless the hour has already turned over.

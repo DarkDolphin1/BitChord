@@ -69,6 +69,10 @@ fun ListenBrainzTokenAlert(
     onTokenInputChange: (String) -> Unit,
     onSave: () -> Unit,
     onDismiss: () -> Unit,
+    usernameInput: String = "",
+    onUsernameInputChange: (String) -> Unit = {},
+    error: String? = null,
+    loading: Boolean = false,
 ) {
     AlertScaffold(hazeState = hazeState, onDismiss = onDismiss) {
         Column(
@@ -91,15 +95,36 @@ fun ListenBrainzTokenAlert(
                 textAlign = TextAlign.Center,
             )
             PillTextField(
+                value = usernameInput,
+                onValueChange = onUsernameInputChange,
+                placeholder = stringResource(R.string.listenbrainz_username_hint),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                modifier = Modifier.padding(bottom = 10.dp),
+            )
+            PillTextField(
                 value = tokenInput,
                 onValueChange = onTokenInputChange,
                 placeholder = stringResource(R.string.api_token),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { onSave() }),
+                keyboardActions = KeyboardActions(onDone = { if (!loading) onSave() }),
             )
+            if (error != null) {
+                Text(
+                    text = error,
+                    modifier = Modifier.padding(top = 10.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
         AlertRule()
-        AlertAction(label = stringResource(R.string.save), emphasised = true, onClick = onSave)
+        AlertAction(
+            label = stringResource(R.string.save),
+            emphasised = true,
+            enabled = !loading,
+            onClick = onSave,
+        )
         AlertRule()
         AlertAction(label = stringResource(R.string.cancel), emphasised = false, onClick = onDismiss)
     }

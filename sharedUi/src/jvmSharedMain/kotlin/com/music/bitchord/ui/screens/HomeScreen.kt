@@ -64,6 +64,11 @@ import androidx.compose.material.icons.rounded.Storage
 import com.music.bitchord.ui.icons.BitChordIcons
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.CARD_ART_PX
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import com.music.bitchord.data.model.RecommendationProvider
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.ShelfItem
@@ -155,6 +160,11 @@ fun HomeScreen(
     artworkMotion: Boolean = true,
     /** The Replay year story's button beside the wordmark, or null for none. See [ReplayYearButton]. */
     replayYear: ReplayYearBadge? = null,
+    recommendationProvider: RecommendationProvider = RecommendationProvider.YOUTUBE,
+    onRecommendationProviderChange: ((RecommendationProvider) -> Unit)? = null,
+    emptyStateMessage: String? = null,
+    emptyStateActionLabel: String? = null,
+    onEmptyStateAction: (() -> Unit)? = null,
 ) {
     // Top Picks' pictures and motion wait for the feed — see LocalArtworkImages.
     val feedReady = state !is UiState.Loading
@@ -189,7 +199,17 @@ fun HomeScreen(
             if (title != null) {
                 item { HomeTitle(title, replayYear) }
             }
-            if (!signedIn && onSignIn != null) {
+            if (onRecommendationProviderChange != null) {
+                item(key = "recommendation-provider-toggle") {
+                    RecommendationProviderToggle(
+                        selected = recommendationProvider,
+                        onSelect = onRecommendationProviderChange,
+                        modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 6.dp),
+                    )
+                }
+            }
+            val isYouTube = recommendationProvider == RecommendationProvider.YOUTUBE
+            if (isYouTube && !signedIn && onSignIn != null) {
                 item {
                     // Read in this item, so a scroll starting or ending
                     // recomposes the banner alone.
@@ -200,7 +220,7 @@ fun HomeScreen(
                     )
                 }
             }
-            if (onTopPickClick != null) {
+            if (isYouTube && onTopPickClick != null) {
                 when {
                     !topPicks.isNullOrEmpty() -> item(key = "top-picks") {
                         TopPicksShelf(
@@ -215,7 +235,7 @@ fun HomeScreen(
             }
             when (state) {
                 is UiState.Loading -> {
-                    if (recentlyPlayedLoading) {
+                    if (isYouTube && recentlyPlayedLoading) {
                         recentlyPlayedSkeleton()
                     }
                     feedSkeleton()
@@ -224,19 +244,29 @@ fun HomeScreen(
                     MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
                 }
                 is UiState.Success -> {
-                    if (recentlyPlayedLoading) {
-                        recentlyPlayedSkeleton()
+                    if (state.data.isEmpty() && emptyStateMessage != null) {
+                        item(key = "home-empty-state") {
+                            MessageState(
+                                message = emptyStateMessage,
+                                actionLabel = emptyStateActionLabel,
+                                onAction = onEmptyStateAction,
+                            )
+                        }
+                    } else {
+                        if (isYouTube && recentlyPlayedLoading) {
+                            recentlyPlayedSkeleton()
+                        }
+                        itemsIndexedShelves(
+                            shelves = state.data,
+                            onMoodClick = if (isYouTube) onMoodClick else null,
+                            onMoodsShowAll = onMoodsShowAll,
+                            onItemClick = onItemClick,
+                            onItemLongPress = onItemLongPress,
+                            currentSong = currentSong,
+                            isPlaying = isPlaying,
+                        )
+                        if (loadingMore) feedMoreSkeleton()
                     }
-                    itemsIndexedShelves(
-                        shelves = state.data,
-                        onMoodClick = onMoodClick,
-                        onMoodsShowAll = onMoodsShowAll,
-                        onItemClick = onItemClick,
-                        onItemLongPress = onItemLongPress,
-                        currentSong = currentSong,
-                        isPlaying = isPlaying,
-                    )
-                    if (loadingMore) feedMoreSkeleton()
                 }
             }
         }
@@ -498,6 +528,51 @@ private fun HomeTitle(
 
 /** The wordmark's height against the heading's font size. */
 private const val LOGO_TO_FONT = 0.9f
+
+@Composable
+private fun RecommendationProviderToggle(
+    selected: RecommendationProvider,
+    onSelect: (RecommendationProvider) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+            .padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RecommendationProvider.entries.forEach { provider ->
+            val isSelected = provider == selected
+            val label = when (provider) {
+                RecommendationProvider.YOUTUBE -> "YouTube"
+                RecommendationProvider.LISTENBRAINZ -> "ListenBrainz"
+            }
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(
+                        if (isSelected) MaterialTheme.colorScheme.primary
+                        else androidx.compose.ui.graphics.Color.Transparent,
+                    )
+                    .clickable(enabled = !isSelected) { onSelect(provider) }
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.onPrimary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
+            }
+        }
+    }
+}
 
 /** ic_logo's viewport, 730 x 484. */
 private const val LOGO_ASPECT = 730f / 484f

@@ -61,6 +61,7 @@ fun AccountAndScrobblingScreen(
     val scrobbleDelaySeconds by AppSettings.scrobbleDelaySeconds.collectAsStateWithLifecycle()
     val listenBrainzEnabled by AppSettings.listenBrainzEnabled.collectAsStateWithLifecycle()
     val listenBrainzToken by AppSettings.listenBrainzToken.collectAsStateWithLifecycle()
+    val listenBrainzUsername by AppSettings.listenBrainzUsername.collectAsStateWithLifecycle()
     val listenBrainzPrimaryArtistOnly by AppSettings.listenBrainzPrimaryArtistOnly.collectAsStateWithLifecycle()
     val discordToken by AppSettings.discordToken.collectAsStateWithLifecycle()
     val discordUsername by AppSettings.discordUsername.collectAsStateWithLifecycle()
@@ -166,10 +167,13 @@ fun AccountAndScrobblingScreen(
                 SettingsRow(
                     icon = SfIcons.Cloud,
                     title = "ListenBrainz",
-                    subtitle = if (listenBrainzEnabled && listenBrainzToken.isNotBlank()) {
-                        stringResource(R.string.connected)
-                    } else {
-                        stringResource(R.string.enter_token_to_enable)
+                    subtitle = when {
+                        listenBrainzUsername.isNotBlank() ->
+                            stringResource(R.string.signed_in_as, listenBrainzUsername)
+                        listenBrainzEnabled && listenBrainzToken.isNotBlank() ->
+                            stringResource(R.string.connected)
+                        else ->
+                            stringResource(R.string.listenbrainz_connect_for_recs)
                     },
                     trailing = {
                         IosSwitch(
