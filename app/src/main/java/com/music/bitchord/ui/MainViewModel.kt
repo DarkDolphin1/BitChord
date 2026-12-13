@@ -27,11 +27,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import com.music.bitchord.data.listenbrainz.ListenBrainzRecommendations
 import com.music.bitchord.data.model.RecommendationProvider
-import com.music.bitchord.data.model.SearchResult
-import com.music.bitchord.data.model.ShelfItem
-import com.music.bitchord.data.sources.TrackMatcher
-import java.util.concurrent.ConcurrentHashMap
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first
 import kotlin.coroutines.cancellation.CancellationException
@@ -1919,7 +1914,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             album = item.albumName,
         )
         for (query in TrackMatcher.queries(target)) {
-            val candidates = YtMusicRepository.search(query, YtMusicRepository.SearchFilter.SONGS)
+            val candidates = YtMusicRepository.search(query, SearchFilter.SONGS)
                 .getOrNull()
                 ?.filterIsInstance<SearchResult.Track>()
                 ?.map { it.song }
