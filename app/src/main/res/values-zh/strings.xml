@@ -390,6 +390,15 @@
     <string name="like">喜欢</string>
     <string name="listenbrainz_token">ListenBrainz 令牌</string>
     <string name="listenbrainz_token_description">粘贴你的 ListenBrainz 用户令牌以启用 Scrobbling。</string>
+    <string name="listenbrainz_username_hint">用户名（如果提供了令牌则可选）</string>
+    <string name="listenbrainz_connect_for_recs">设置用户名或令牌</string>
+    <string name="listenbrainz_recs_setup_title">连接 ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">输入你的 ListenBrainz 用户名（或用户令牌）以加载个性化推荐。</string>
+    <string name="listenbrainz_recs_empty_history">ListenBrainz 上的收听历史还不够多。继续收听，稍后再来查看。</string>
+    <string name="listenbrainz_recs_empty">目前没有可用的 ListenBrainz 推荐。</string>
+    <string name="listenbrainz_match_failed">无法在 YouTube 上找到此曲目的可播放匹配项。</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">收听记录</string>
     <string name="lyrics_sources_order">系统会按此顺序尝试各个来源。拖动即可调整顺序。除非优先使用逐字歌词，否则会采用第一个找到歌词的来源。</string>
     <string name="max_delay">最大延迟</string>

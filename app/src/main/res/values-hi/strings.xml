@@ -404,6 +404,15 @@
     <string name="like">पसंद</string>
     <string name="listenbrainz_token">ListenBrainz टोकन</string>
     <string name="listenbrainz_token_description">स्क्रॉबलिंग चालू करने के लिए अपना ListenBrainz यूज़र टोकन पेस्ट करें।</string>
+    <string name="listenbrainz_username_hint">यूज़रनेम (टोकन देने पर वैकल्पिक)</string>
+    <string name="listenbrainz_connect_for_recs">यूज़रनेम या टोकन सेट करें</string>
+    <string name="listenbrainz_recs_setup_title">ListenBrainz कनेक्ट करें</string>
+    <string name="listenbrainz_recs_setup_body">व्यक्तिगत सुझाव लोड करने के लिए अपना ListenBrainz यूज़रनेम (या यूज़र टोकन) दर्ज करें।</string>
+    <string name="listenbrainz_recs_empty_history">ListenBrainz पर अभी पर्याप्त सुनने का इतिहास नहीं है। सुनना जारी रखें और जल्द ही वापस जांचें।</string>
+    <string name="listenbrainz_recs_empty">अभी कोई ListenBrainz सुझाव उपलब्ध नहीं है।</string>
+    <string name="listenbrainz_match_failed">इस ट्रैक के लिए चलाने योग्य YouTube मिलान नहीं मिल सका।</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">सुनने का इतिहास</string>
     <string name="lyrics_sources_order">स्रोत इसी क्रम में आज़माए जाते हैं। क्रम बदलने के लिए खींचें। जब तक सिलेबल लिरिक्स को प्राथमिकता न दी जाए, लिरिक्स वाला पहला स्रोत इस्तेमाल होता है।</string>
     <string name="max_delay">अधिकतम देरी</string>

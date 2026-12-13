@@ -614,6 +614,15 @@
     <string name="like">좋아요</string>
     <string name="listenbrainz_token">ListenBrainz 토큰</string>
     <string name="listenbrainz_token_description">스크로블을 켜려면 ListenBrainz 사용자 토큰을 붙여넣으세요.</string>
+    <string name="listenbrainz_username_hint">사용자 이름(토큰을 입력한 경우 선택 사항)</string>
+    <string name="listenbrainz_connect_for_recs">사용자 이름 또는 토큰 설정</string>
+    <string name="listenbrainz_recs_setup_title">ListenBrainz 연결</string>
+    <string name="listenbrainz_recs_setup_body">맞춤 추천을 불러오려면 ListenBrainz 사용자 이름(또는 사용자 토큰)을 입력하세요.</string>
+    <string name="listenbrainz_recs_empty_history">ListenBrainz에 아직 충분한 감상 기록이 없습니다. 계속 감상한 후 나중에 다시 확인해 주세요.</string>
+    <string name="listenbrainz_recs_empty">현재 사용할 수 있는 ListenBrainz 추천이 없습니다.</string>
+    <string name="listenbrainz_match_failed">이 트랙과 일치하는 재생 가능한 YouTube 항목을 찾을 수 없습니다.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">청취 기록</string>
     <string name="lyrics_sources_order">이 순서대로 소스에 접근합니다. 드래그하여 순서를 변경하세요. 음절 단위 가사를 우선으로 설정하지 않았다면 가사가 있는 첫 번째 소스를 사용합니다.</string>
     <string name="max_delay">최대 지연</string>

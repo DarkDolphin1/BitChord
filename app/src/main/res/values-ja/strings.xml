@@ -390,6 +390,15 @@
     <string name="like">高評価</string>
     <string name="listenbrainz_token">ListenBrainzトークン</string>
     <string name="listenbrainz_token_description">スクロブリングを有効にするには、ListenBrainzのユーザートークンを貼り付けてください。</string>
+    <string name="listenbrainz_username_hint">ユーザー名（トークンを入力する場合は任意）</string>
+    <string name="listenbrainz_connect_for_recs">ユーザー名またはトークンを設定</string>
+    <string name="listenbrainz_recs_setup_title">ListenBrainz を接続</string>
+    <string name="listenbrainz_recs_setup_body">パーソナライズされたおすすめを読み込むには、ListenBrainz のユーザー名（またはユーザートークン）を入力してください。</string>
+    <string name="listenbrainz_recs_empty_history">ListenBrainz の再生履歴がまだ十分ではありません。聴き続けてから、しばらくしてもう一度ご確認ください。</string>
+    <string name="listenbrainz_recs_empty">現在利用できる ListenBrainz のおすすめはありません。</string>
+    <string name="listenbrainz_match_failed">このトラックの再生可能な YouTube の一致が見つかりませんでした。</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">再生履歴</string>
     <string name="lyrics_sources_order">ソースはこの順番で試されます。ドラッグして並べ替えられます。音節単位の歌詞が優先されていない限り、歌詞が見つかった最初のソースが採用されます。</string>
     <string name="max_delay">最大遅延</string>

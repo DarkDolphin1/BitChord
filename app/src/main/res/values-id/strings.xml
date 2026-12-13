@@ -390,6 +390,15 @@
     <string name="like">Suka</string>
     <string name="listenbrainz_token">Token ListenBrainz</string>
     <string name="listenbrainz_token_description">Tempel token pengguna ListenBrainz Anda untuk mengaktifkan scrobbling.</string>
+    <string name="listenbrainz_username_hint">Nama pengguna (opsional jika token diberikan)</string>
+    <string name="listenbrainz_connect_for_recs">Atur nama pengguna atau token</string>
+    <string name="listenbrainz_recs_setup_title">Hubungkan ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">Masukkan nama pengguna ListenBrainz Anda (atau token pengguna) untuk memuat rekomendasi yang dipersonalisasi.</string>
+    <string name="listenbrainz_recs_empty_history">Belum cukup riwayat mendengarkan di ListenBrainz. Terus dengarkan dan periksa kembali nanti.</string>
+    <string name="listenbrainz_recs_empty">Tidak ada rekomendasi ListenBrainz yang tersedia saat ini.</string>
+    <string name="listenbrainz_match_failed">Tidak dapat menemukan kecocokan YouTube yang dapat diputar untuk trek ini.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">Riwayat mendengarkan</string>
     <string name="lyrics_sources_order">Sumber dicoba dalam urutan ini. Seret untuk mengatur ulang urutannya. Sumber pertama yang memiliki lirik akan digunakan, kecuali lirik per suku kata diprioritaskan.</string>
     <string name="max_delay">Penundaan maksimum</string>

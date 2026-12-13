@@ -438,6 +438,15 @@
     <string name="like">Thích</string>
     <string name="listenbrainz_token">Token ListenBrainz</string>
     <string name="listenbrainz_token_description">Dán token người dùng ListenBrainz của bạn để bật tính năng scrobbling.</string>
+    <string name="listenbrainz_username_hint">Tên người dùng (không bắt buộc nếu đã nhập token)</string>
+    <string name="listenbrainz_connect_for_recs">Đặt tên người dùng hoặc token</string>
+    <string name="listenbrainz_recs_setup_title">Kết nối ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">Nhập tên người dùng ListenBrainz (hoặc token người dùng) để tải các đề xuất cá nhân hóa.</string>
+    <string name="listenbrainz_recs_empty_history">Chưa có đủ lịch sử nghe trên ListenBrainz. Hãy tiếp tục nghe và kiểm tra lại sau.</string>
+    <string name="listenbrainz_recs_empty">Hiện không có đề xuất nào từ ListenBrainz.</string>
+    <string name="listenbrainz_match_failed">Không thể tìm thấy bản khớp phát được trên YouTube cho bài hát này.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">Lịch sử nghe</string>
     <string name="lyrics_sources_order">Các nguồn được thử theo thứ tự này. Kéo để sắp xếp lại. Nguồn đầu tiên có lời sẽ được sử dụng, trừ khi ưu tiên lời đồng bộ từng từ.</string>
     <string name="max_delay">Độ trễ tối đa</string>

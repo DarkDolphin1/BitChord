@@ -423,6 +423,15 @@
     <string name="like">Нравится</string>
     <string name="listenbrainz_token">Токен ListenBrainz</string>
     <string name="listenbrainz_token_description">Вставьте токен пользователя ListenBrainz, чтобы включить скробблинг.</string>
+    <string name="listenbrainz_username_hint">Имя пользователя (необязательно, если указан токен)</string>
+    <string name="listenbrainz_connect_for_recs">Указать имя пользователя или токен</string>
+    <string name="listenbrainz_recs_setup_title">Подключить ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">Введите имя пользователя ListenBrainz (или токен пользователя), чтобы загрузить персональные рекомендации.</string>
+    <string name="listenbrainz_recs_empty_history">На ListenBrainz пока недостаточно истории прослушиваний. Продолжайте слушать и загляните позже.</string>
+    <string name="listenbrainz_recs_empty">Сейчас нет доступных рекомендаций ListenBrainz.</string>
+    <string name="listenbrainz_match_failed">Не удалось найти воспроизводимое совпадение на YouTube для этого трека.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">История прослушивания</string>
     <string name="lyrics_sources_order">Источники пробуются в этом порядке. Перетащите, чтобы изменить порядок. Побеждает первый источник с текстом, если только не приоритизирован текст по слогам.</string>
     <string name="max_delay">Максимальная задержка</string>

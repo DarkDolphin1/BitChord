@@ -405,6 +405,15 @@
     <string name="like">J\'aime</string>
     <string name="listenbrainz_token">Jeton ListenBrainz</string>
     <string name="listenbrainz_token_description">Collez votre jeton utilisateur ListenBrainz pour activer le scrobbling.</string>
+    <string name="listenbrainz_username_hint">Nom d\'utilisateur (facultatif si un jeton est fourni)</string>
+    <string name="listenbrainz_connect_for_recs">Définir le nom d\'utilisateur ou le jeton</string>
+    <string name="listenbrainz_recs_setup_title">Connecter ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">Saisissez votre nom d\'utilisateur ListenBrainz (ou votre jeton utilisateur) pour charger des recommandations personnalisées.</string>
+    <string name="listenbrainz_recs_empty_history">Pas encore assez d\'historique d\'écoute sur ListenBrainz. Continuez à écouter et revenez bientôt.</string>
+    <string name="listenbrainz_recs_empty">Aucune recommandation ListenBrainz disponible pour le moment.</string>
+    <string name="listenbrainz_match_failed">Impossible de trouver une correspondance YouTube lisible pour ce titre.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">Historique d\'écoute</string>
     <string name="lyrics_sources_order">Les sources sont testées dans cet ordre. Faites-les glisser pour les réorganiser. La première source où les paroles sont trouvées l\'emporte, sauf si les paroles par syllabe sont prioritaires.</string>
     <string name="max_delay">Délai maximal</string>

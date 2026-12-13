@@ -366,6 +366,15 @@
     <string name="like">Lubię</string>
     <string name="listenbrainz_token">Token ListenBrainz</string>
     <string name="listenbrainz_token_description">Wklej token użytkownika ListenBrainz, aby włączyć scrobbling.</string>
+    <string name="listenbrainz_username_hint">Nazwa użytkownika (opcjonalna, jeśli podano token)</string>
+    <string name="listenbrainz_connect_for_recs">Ustaw nazwę użytkownika lub token</string>
+    <string name="listenbrainz_recs_setup_title">Połącz z ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">Wpisz swoją nazwę użytkownika ListenBrainz (lub token użytkownika), aby załadować spersonalizowane rekomendacje.</string>
+    <string name="listenbrainz_recs_empty_history">Za mało historii słuchania w ListenBrainz. Słuchaj dalej i sprawdź ponownie wkrótce.</string>
+    <string name="listenbrainz_recs_empty">Brak dostępnych rekomendacji ListenBrainz w tej chwili.</string>
+    <string name="listenbrainz_match_failed">Nie udało się znaleźć pasującego utworu do odtworzenia w YouTube.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">Historia odtwarzania</string>
     <string name="lyrics_sources_order">Źródła są sprawdzane w tej kolejności. Przeciągnij, aby zmienić ich kolejność. Pierwsze źródło z tekstami wygrywa, chyba że preferowane są teksty zsynchronizowane do sylab.</string>
     <string name="max_delay">Maksymalne opóźnienie</string>

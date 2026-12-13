@@ -433,6 +433,15 @@
     <string name="like">Beğen</string>
     <string name="listenbrainz_token">ListenBrainz belirteci</string>
     <string name="listenbrainz_token_description">Scrobbling\'i etkinleştirmek için ListenBrainz kullanıcı belirtecinizi yapıştırın.</string>
+    <string name="listenbrainz_username_hint">Kullanıcı adı (belirteç verildiyse isteğe bağlı)</string>
+    <string name="listenbrainz_connect_for_recs">Kullanıcı adı veya belirteç ayarla</string>
+    <string name="listenbrainz_recs_setup_title">ListenBrainz\'i Bağla</string>
+    <string name="listenbrainz_recs_setup_body">Kişiselleştirilmiş önerileri yüklemek için ListenBrainz kullanıcı adınızı (veya kullanıcı belirtecinizi) girin.</string>
+    <string name="listenbrainz_recs_empty_history">ListenBrainz\'de henüz yeterli dinleme geçmişi yok. Dinlemeye devam edin ve yakında tekrar kontrol edin.</string>
+    <string name="listenbrainz_recs_empty">Şu anda kullanılabilir ListenBrainz önerisi yok.</string>
+    <string name="listenbrainz_match_failed">Bu parça için oynatılabilir bir YouTube eşleşmesi bulunamadı.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">Dinleme geçmişi</string>
     <string name="lyrics_sources_order">Kaynaklar bu sırayla denenir. Yeniden sıralamak için sürükleyin. Heceli sözler önceliklendirilmedikçe sözleri olan ilk kaynak kazanır.</string>
     <string name="max_delay">Maksimum gecikme</string>

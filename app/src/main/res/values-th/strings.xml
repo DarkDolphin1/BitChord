@@ -418,6 +418,15 @@
     <string name="like">ถูกใจ</string>
     <string name="listenbrainz_token">โทเคน ListenBrainz</string>
     <string name="listenbrainz_token_description">วางโทเคนผู้ใช้ ListenBrainz ของคุณเพื่อเปิดใช้งานการสโครบเบิล</string>
+    <string name="listenbrainz_username_hint">ชื่อผู้ใช้ (ไม่บังคับหากระบุโทเคน)</string>
+    <string name="listenbrainz_connect_for_recs">ตั้งชื่อผู้ใช้หรือโทเคน</string>
+    <string name="listenbrainz_recs_setup_title">เชื่อมต่อ ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">ป้อนชื่อผู้ใช้ ListenBrainz ของคุณ (หรือโทเคนผู้ใช้) เพื่อโหลดคำแนะนำเฉพาะบุคคล</string>
+    <string name="listenbrainz_recs_empty_history">ยังไม่มีประวัติการฟังบน ListenBrainz เพียงพอ ฟังต่อไปแล้วกลับมาตรวจสอบใหม่เร็วๆ นี้</string>
+    <string name="listenbrainz_recs_empty">ไม่มีคำแนะนำจาก ListenBrainz ในขณะนี้</string>
+    <string name="listenbrainz_match_failed">ไม่พบรายการบน YouTube ที่เล่นได้สำหรับแทร็กนี้</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">ประวัติการฟัง</string>
     <string name="lyrics_sources_order">แหล่งข้อมูลจะถูกลองตามลำดับนี้ ลากเพื่อจัดลำดับใหม่ แหล่งข้อมูลแรกที่มีเนื้อเพลงจะถูกใช้ เว้นแต่ตั้งค่าให้เนื้อเพลงแบบพยางค์มาก่อน</string>
     <string name="max_delay">ความล่าช้าสูงสุด</string>

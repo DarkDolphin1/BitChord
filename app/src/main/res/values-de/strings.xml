@@ -404,6 +404,15 @@
     <string name="like">Gefällt mir</string>
     <string name="listenbrainz_token">ListenBrainz-Token</string>
     <string name="listenbrainz_token_description">Füge deinen ListenBrainz-Benutzer-Token ein, um Scrobbling zu aktivieren.</string>
+    <string name="listenbrainz_username_hint">Benutzername (optional, wenn Token angegeben)</string>
+    <string name="listenbrainz_connect_for_recs">Benutzernamen oder Token festlegen</string>
+    <string name="listenbrainz_recs_setup_title">ListenBrainz verbinden</string>
+    <string name="listenbrainz_recs_setup_body">Gib deinen ListenBrainz-Benutzernamen (oder dein Benutzer-Token) ein, um personalisierte Empfehlungen zu laden.</string>
+    <string name="listenbrainz_recs_empty_history">Noch nicht genügend Hörverlauf auf ListenBrainz. Höre weiter und schau bald wieder vorbei.</string>
+    <string name="listenbrainz_recs_empty">Derzeit sind keine ListenBrainz-Empfehlungen verfügbar.</string>
+    <string name="listenbrainz_match_failed">Es konnte kein abspielbarer YouTube-Treffer für diesen Titel gefunden werden.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">Hörverlauf</string>
     <string name="lyrics_sources_order">Die Quellen werden in dieser Reihenfolge ausprobiert. Ziehe, um sie neu anzuordnen. Die erste Quelle mit Songtexten gewinnt, sofern nicht Silben-Songtexte priorisiert werden.</string>
     <string name="max_delay">Maximale Verzögerung</string>

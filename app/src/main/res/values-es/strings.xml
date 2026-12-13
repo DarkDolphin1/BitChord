@@ -417,6 +417,15 @@
     <string name="like">Me gusta</string>
     <string name="listenbrainz_token">Token de ListenBrainz</string>
     <string name="listenbrainz_token_description">Pega tu token de usuario de ListenBrainz para activar el scrobbling.</string>
+    <string name="listenbrainz_username_hint">Nombre de usuario (opcional si se proporciona token)</string>
+    <string name="listenbrainz_connect_for_recs">Establecer usuario o token</string>
+    <string name="listenbrainz_recs_setup_title">Conectar ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">Ingresa tu nombre de usuario de ListenBrainz (o token de usuario) para cargar recomendaciones personalizadas.</string>
+    <string name="listenbrainz_recs_empty_history">Aún no hay suficiente historial de escucha en ListenBrainz. Sigue escuchando y vuelve pronto.</string>
+    <string name="listenbrainz_recs_empty">No hay recomendaciones de ListenBrainz disponibles en este momento.</string>
+    <string name="listenbrainz_match_failed">No se pudo encontrar una coincidencia reproducible en YouTube para esta pista.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">Historial de reproducción</string>
     <string name="lyrics_sources_order">Las fuentes se prueban en este orden. Arrástralas para reordenarlas. Se usa la primera que encuentre una letra, salvo que priorices letras por sílabas.</string>
     <string name="max_delay">Retraso máximo</string>

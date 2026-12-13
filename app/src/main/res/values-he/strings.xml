@@ -369,6 +369,15 @@
     <string name="like">לייק</string>
     <string name="listenbrainz_token">אסימון ListenBrainz</string>
     <string name="listenbrainz_token_description">הדבק את אסימון המשתמש של ListenBrainz כדי להפעיל scrobbling.</string>
+    <string name="listenbrainz_username_hint">שם משתמש (אופציונלי אם סופק אסימון)</string>
+    <string name="listenbrainz_connect_for_recs">הגדרת שם משתמש או אסימון</string>
+    <string name="listenbrainz_recs_setup_title">חיבור ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">הזן את שם המשתמש שלך ב-ListenBrainz (או אסימון משתמש) כדי לטעון המלצות מותאמות אישית.</string>
+    <string name="listenbrainz_recs_empty_history">אין עדיין מספיק היסטוריית האזנה ב-ListenBrainz. המשך להאזין ובדוק שוב בקרוב.</string>
+    <string name="listenbrainz_recs_empty">אין המלצות ListenBrainz זמינות כרגע.</string>
+    <string name="listenbrainz_match_failed">לא ניתן למצוא התאמה הניתנת להפעלה ב-YouTube עבור רצועה זו.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">היסטוריית האזנה</string>
     <string name="lyrics_sources_order">המקורות נבדקים בסדר זה. גרור כדי לשנות סדר. המקור הראשון עם מילים מנצח, אלא אם ניתנת עדיפות למילים לפי הברות.</string>
     <string name="max_delay">השהיה מקסימלית</string>

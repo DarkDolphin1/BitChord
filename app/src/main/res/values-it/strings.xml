@@ -451,6 +451,15 @@
     <string name="like">Mi piace</string>
     <string name="listenbrainz_token">Token ListenBrainz</string>
     <string name="listenbrainz_token_description">Incolla il tuo token utente ListenBrainz per attivare lo scrobbling.</string>
+    <string name="listenbrainz_username_hint">Nome utente (facoltativo se viene fornito il token)</string>
+    <string name="listenbrainz_connect_for_recs">Imposta nome utente o token</string>
+    <string name="listenbrainz_recs_setup_title">Connetti ListenBrainz</string>
+    <string name="listenbrainz_recs_setup_body">Inserisci il tuo nome utente ListenBrainz (o il token utente) per caricare i consigli personalizzati.</string>
+    <string name="listenbrainz_recs_empty_history">Non c\'è ancora abbastanza cronologia di ascolto su ListenBrainz. Continua ad ascoltare e ricontrolla presto.</string>
+    <string name="listenbrainz_recs_empty">Nessun consiglio di ListenBrainz disponibile al momento.</string>
+    <string name="listenbrainz_match_failed">Impossibile trovare una corrispondenza YouTube riproducibile per questo brano.</string>
+    <string name="rec_provider_youtube">YouTube</string>
+    <string name="rec_provider_listenbrainz">ListenBrainz</string>
     <string name="listening_history">Cronologia di ascolto</string>
     <string name="lyrics_sources_order">Le sorgenti vengono provate in quest\'ordine. Trascina per riordinarle. Vince la prima sorgente con testi disponibili, a meno che i testi sillabici non siano prioritari.</string>
     <string name="max_delay">Ritardo massimo</string>
